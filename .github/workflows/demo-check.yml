@@ -1,0 +1,7 @@
+name: Demo check
+on: [push, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {name: Run demo, run: python3 network_health.py}]
